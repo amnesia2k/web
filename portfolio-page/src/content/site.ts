@@ -30,7 +30,7 @@ export const introSection = {
 };
 
 export const workSection = {
-  heading: "Work",
+  heading: "My Work",
   body: "Things I’ve ~built and shipped~, on the web, on mobile and behind the scenes.",
 };
 
