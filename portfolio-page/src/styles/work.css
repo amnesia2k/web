@@ -1,0 +1,143 @@
+/* Work section: showcase, project labels and the CSS placeholders. */
+.work-section { border-top: 1px solid var(--line); }
+.section-head h2 { font-size: clamp(2.35rem, 4.7vw, 4.3rem); line-height: 1.08; margin-top: .67rem; text-wrap: balance; }
+.section-head > p:not(.eyebrow) { color: var(--muted); margin-top: .85rem; max-width: 41rem; font-size: 1.05rem; }
+.work-head { display: flex; justify-content: space-between; align-items: end; gap: 1.6rem; margin-block: min(clamp(1.4rem, 3.4vw, 3rem), 4svh) min(2rem, 3svh); }
+.filter-bar { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: .3rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; }
+.filter-bar button {
+  min-height: 2.45rem; padding: .4rem .75rem;
+  background: transparent; border: 0; border-radius: 999px; font-size: .88rem; font-weight: 650;
+  transition: background-color .18s ease, color .18s ease;
+}
+.filter-bar button:hover { background: #e9edda; }
+.filter-bar button[aria-pressed="true"] { background: var(--forest); color: var(--white); }
+/* Showcase: one project at a time (components/work/WorkShowcase.tsx).
+   Slides share one grid cell so the outgoing one can fade over the next. */
+.showcase { padding-block-end: 0; } /* the scroll cue below gives the breathing room */
+.showcase-stage { display: grid; }
+.showcase-slide {
+  grid-area: 1 / 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(1.5rem, 4.5vw, 4.5rem);
+  cursor: pointer; touch-action: pan-y;
+}
+.showcase-visual { position: relative; isolation: isolate; }
+/* Dot grid peeking out behind the top-left corner. */
+.showcase-visual::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.1rem auto auto -1.1rem; width: 34%; height: 42%;
+  background-image: radial-gradient(#75894f 1.1px, transparent 1.3px); background-size: 11px 11px; opacity: .55;
+  pointer-events: none;
+}
+/* Capped by the screen height too, so the section and its scroll cue fit. */
+.showcase-visual { width: min(100%, 32rem, 58svh); justify-self: center; }
+/* Turned slightly away from the reader: the left edge stays full height and
+   the right edge recedes. It eases towards flat on hover. */
+.showcase-visual .project-visual {
+  aspect-ratio: 1.3; min-height: 0;
+  border: 1px solid #26311d26;
+  border-radius: 3px 1.4rem 1.4rem 1.4rem; /* the droplet point, as on the cursor */
+  transform: perspective(1500px) rotateY(14deg);
+  transform-origin: left center;
+  box-shadow: 18px 22px 40px -18px #2228152e;
+  transition: transform .5s var(--ease-out), box-shadow .3s ease;
+}
+.showcase-slide:hover .project-visual {
+  transform: perspective(1500px) rotateY(6deg);
+  box-shadow: 14px 18px 40px -16px #22281538;
+}
+.cover-single { padding: clamp(1rem, 3.4vw, 2.8rem); }
+.cover-single img {
+  display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain;
+  border-radius: .6rem; box-shadow: 0 10px 30px #29341934;
+}
+.showcase-copy { display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; }
+.showcase-copy h3 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; text-wrap: balance; }
+.showcase-about {
+  color: var(--muted); font-size: 1.05rem;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.showcase-title-link { color: inherit; text-decoration: none; }
+.showcase-title-link:focus-visible { outline: 2px solid var(--leaf); outline-offset: 4px; border-radius: .3rem; }
+
+.showcase-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem;
+  margin-top: min(clamp(1.6rem, 3.6vw, 2.6rem), 3.5svh);
+}
+.showcase-arrows { display: flex; gap: .5rem; }
+.showcase-arrows button {
+  display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--forest);
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.showcase-arrows button:hover { background: var(--forest); border-color: var(--forest); color: var(--lime); }
+.showcase-arrows button:first-child svg { rotate: 180deg; }
+.showcase-arrows svg, .screen-arrows svg {
+  width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.showcase-pager { display: flex; flex: 1; gap: .4rem; max-width: 26rem; margin: 0; padding: 0; list-style: none; }
+.showcase-pager li { flex: 1; }
+.showcase-pager button {
+  position: relative; display: block; width: 100%; min-height: 2.75rem; padding: 0;
+  border: 0; background: transparent;
+}
+/* Track and fill: the current project's bar fills from the left. */
+.showcase-pager button::before, .showcase-pager button::after {
+  content: ""; position: absolute; inset: auto 0 .55rem; height: 3px; border-radius: 2px;
+}
+.showcase-pager button::before { background: var(--line); transition: background-color .2s ease; }
+.showcase-pager button::after {
+  background: var(--forest); transform: scaleX(0); transform-origin: left;
+  transition: transform .55s var(--ease-out);
+}
+.showcase-pager button:hover::before { background: #a5ac97; }
+.showcase-pager button[aria-current="true"]::after { transform: scaleX(1); }
+.showcase-pager button span {
+  position: absolute; top: .3rem; left: 0;
+  color: var(--leaf); font: 600 .75rem/1 var(--mono);
+  opacity: 0; translate: 0 .3rem; transition: opacity .2s ease, translate .3s var(--ease-out);
+}
+.showcase-pager button:hover span { opacity: .6; translate: 0 0; }
+.showcase-pager button[aria-current="true"] span { opacity: 1; translate: 0 0; }
+.showcase-count { margin-left: auto; color: var(--muted); font: 600 .85rem/1 var(--mono); letter-spacing: .04em; }
+
+/* Role badge and meta label (components/work/ProjectLabels.tsx). */
+.project-labels { display: flex; flex-wrap: wrap; align-items: center; gap: .36rem .65rem; }
+.project-role {
+  display: inline-flex; align-items: center; width: fit-content;
+  border: 1px solid #b6c48a; border-radius: 999px; padding: .18rem .57rem;
+  background: #e7edcb; color: #37462b; font-size: .8rem; line-height: 1.35; font-weight: 700;
+}
+/* One tint per role, all from the site palette. */
+.project-role-backend { border-color: #cfb397; background: #f5e6d4; color: #67462e; }
+.project-role-frontend { border-color: #a9c4b4; background: #e1ede5; color: #284b3b; }
+.project-role-mobile { border-color: #c9c28a; background: #f1eed2; color: #4d4a22; }
+.project-meta { color: var(--leaf); font: 600 .78rem/1.5 var(--mono); letter-spacing: .045em; text-transform: uppercase; }
+
+.project-visual {
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  overflow: hidden; aspect-ratio: 2.14; min-height: 10.5rem;
+  border-bottom: 1px solid #26311d26;
+}
+.project-visual::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background-image: radial-gradient(currentColor .8px, transparent .8px);
+  background-size: 13px 13px; opacity: .18; pointer-events: none;
+}
+.project-visual > :first-child {
+  transition: translate .35s var(--ease-out), scale .35s var(--ease-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .showcase-slide:hover .project-visual > :first-child { translate: 0 -.18rem; scale: 1.03; }
+}
+/* Card colours (Studio → Project → Card colour). `color` drives the dot
+   pattern; presets are tuned pairs, custom colours come in as variables
+   and get a darker shade of the background for the dots by default. */
+.visual-sage { background-color: #cdd9a4; color: #334326; }
+.visual-peach { background-color: #eac8a8; color: #6c4129; }
+.visual-mint { background-color: #cee0d4; color: #284b3b; }
+.visual-sand { background-color: #e5e3b6; color: #474c2d; }
+.visual-custom {
+  background-color: var(--visual-bg);
+  color: var(--visual-pattern, color-mix(in oklch, var(--visual-bg), black 62%));
+}

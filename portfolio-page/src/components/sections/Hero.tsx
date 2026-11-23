@@ -1,0 +1,55 @@
+import Image from "next/image";
+import portrait from "@/assets/ola-portrait.webp";
+import { HeroItem } from "@/components/motion/HeroItem";
+import { ScrollCue } from "@/components/ui/ScrollCue";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { site, socials } from "@/content/site";
+
+export function Hero() {
+  return (
+    <section className="hero" aria-labelledby="hero-name">
+      <div className="hero-stage">
+        <figure className="hero-portrait">
+          <Image
+            src={portrait}
+            alt={`Portrait of ${site.name}`}
+            sizes="(max-width: 46rem) 100vw, min(76vw, 72rem, 100vh)"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </figure>
+        <div className="hero-type" aria-hidden="true">
+          <div className="hero-type-track">
+            {[0, 1].map((copy) => (
+              <span key={copy}>
+                {site.heroTicker}
+                <span className="hero-type-divider"> · </span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="shell hero-copy">
+          <div className="hero-identity">
+            <HeroItem as="p" index={0} className="eyebrow">
+              {site.role}
+            </HeroItem>
+            <HeroItem as="h1" index={1} id="hero-name">
+              {site.name}
+            </HeroItem>
+          </div>
+          <ul className="hero-socials" role="list" aria-label="Social profiles">
+            {socials.map((social, index) => (
+              <HeroItem as="li" index={index + 2} key={social.href}>
+                <a href={social.href} target="_blank" rel="noopener noreferrer">
+                  <SocialIcon icon={social.icon} />
+                  <span>{social.label}</span>
+                </a>
+              </HeroItem>
+            ))}
+          </ul>
+        </div>
+        <ScrollCue heroIndex={socials.length + 2} />
+      </div>
+    </section>
+  );
+}

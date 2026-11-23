@@ -1,0 +1,28 @@
+/* What I build */
+.build-section {
+  --section-surface: var(--forest);
+  --section-label-color: var(--lime);
+  background: var(--section-surface); color: var(--white);
+}
+.build-grid {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start;
+  gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(1.7rem, 4vw, 3rem) clamp(3rem, 7vw, 6.15rem);
+}
+.build-index { position: sticky; inset-block-start: 4.1rem; }
+.build-section .accent-period { color: var(--lime); }
+.build-section .section-head > p:not(.eyebrow) { color: #d6decd; }
+.build-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.5rem; }
+.build-links a {
+  display: inline-flex; align-items: center; min-height: 2.65rem; padding: .35rem .85rem;
+  border: 1px solid #a4b085; border-radius: 999px; color: var(--lime); font-size: .9rem;
+  font-weight: 650; text-decoration: none;
+}
+.build-links a:hover { background: var(--lime); color: var(--ink); }
+.cap-panels { display: grid; gap: clamp(2.8rem, 5.5vw, 4.9rem); }
+.cap-panel { scroll-margin-block-start: 4.1rem; }
+.cap-panel h3 { font-size: clamp(2.25rem, 4.4vw, 4.25rem); line-height: 1.05; }
+.cap-panel > p { color: #e0e5d8; margin-top: .7rem; max-width: 34rem; }
+.cap-deliverables { list-style: none; margin: 1.2rem 0 .85rem; padding: 0; border-top: 1px solid #82907475; }
+.cap-deliverables li { padding-block: .62rem; border-bottom: 1px solid #82907475; }
+.cap-panel .text-link { display: inline-block; padding-block: .34rem; color: var(--lime); }
+.cap-panel .text-link:hover { color: var(--white); }

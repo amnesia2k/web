@@ -1,0 +1,11 @@
+/* Reduced motion overrides. Must stay last. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  .hero-type-track {
+    justify-content: center; width: 100%; font-size: clamp(1.1rem, 4vw, 4rem); letter-spacing: -.03em;
+    color: #dce88fac; -webkit-text-stroke: 0;
+  }
+  :is(.hero-type-track > span + span, .hero-type-divider) { display: none; }
+  .hero-type-track > span { min-width: 0; padding: 0; }
+  .button:not(:disabled):hover, .project-link:hover { transform: none; }
+}

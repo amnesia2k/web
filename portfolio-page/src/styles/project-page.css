@@ -1,0 +1,47 @@
+/* Standalone pages: /work/[slug] and the 404 page. */
+.site-header-page { position: relative; color: var(--ink); border-bottom: 1px solid var(--line); }
+.site-header-page .main-nav a { color: var(--ink); }
+.site-header-page .main-nav a:hover { color: var(--leaf); }
+.site-header-page .wordmark-period { color: #66752e; }
+
+.project-page { min-block-size: 70svh; }
+.project-page-shell { padding-block-end: clamp(3rem, 8vw, 6rem); }
+.project-page .section-kicker a { pointer-events: auto; text-decoration: none; }
+.project-page .section-kicker a::before { content: "← "; }
+.project-page .section-kicker a:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+.project-page-article {
+  width: min(100%, 60rem); margin: clamp(1rem, 3vw, 2rem) auto 0;
+  padding: clamp(1.2rem, 4vw, 2.6rem);
+  background: var(--white); border: 1px solid var(--line); border-radius: 1.05rem;
+}
+.project-page-labels { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: 1rem; }
+.project-page .dialog-head h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: 1.05; }
+
+.project-pager {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+  width: min(100%, 60rem); margin: 1.5rem auto 0;
+}
+.project-pager a {
+  display: grid; gap: .35rem; padding: 1rem 1.2rem; text-decoration: none;
+  border: 1px solid var(--line); border-radius: .8rem; background: var(--paper);
+  transition: border-color .18s ease, background-color .18s ease;
+}
+.project-pager a + a { text-align: end; }
+.project-pager a + a .eyebrow { justify-content: end; }
+.project-pager a:hover { border-color: #a5ac97; background: #e9edda; }
+.project-pager strong { font: 600 clamp(1.2rem, 2.4vw, 1.6rem)/1.15 var(--display); letter-spacing: -.045em; }
+
+.project-page-footer { background: #191f18; color: var(--paper); }
+
+.not-found-body { display: grid; justify-items: start; gap: 1rem; padding-block: clamp(3rem, 10vw, 8rem); }
+.not-found-body h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: 1; }
+.not-found-body p { color: var(--muted); font-size: 1.1rem; }
+
+@media (max-width: 33rem) {
+  .project-pager { grid-template-columns: minmax(0, 1fr); }
+  .project-pager a + a { text-align: start; }
+  .project-pager a + a .eyebrow { justify-content: start; }
+}
+/* Shown only while a project's content streams in. */
+.project-page-placeholder { min-block-size: 32rem; }

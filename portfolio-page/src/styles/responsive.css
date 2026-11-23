@@ -1,0 +1,47 @@
+/* Breakpoints */
+@media (max-width: 62rem) {
+  .shell { width: calc(100% - 4rem); }
+  .work-head { align-items: start; flex-direction: column; }
+}
+@media (max-width: 46rem) {
+  .shell { width: calc(100% - 2.5rem); }
+  .header-inner { min-height: 4.25rem; gap: .65rem; }
+  .main-nav { gap: 1rem; }
+  .hero-portrait { width: 100%; }
+  .hero-portrait img { object-position: 50% 10%; mask-image: none; }
+  .hero-stage::after, .hero-type { display: none; }
+  .hero-stage::before {
+    background:
+      linear-gradient(0deg, var(--hero-bg), #191f18e8 12%, #191f1866 33%, transparent 58%),
+      linear-gradient(180deg, #191f18ed, #191f185e 12%, transparent 26%);
+  }
+  .hero-copy { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2rem, 9.2vw, 4.55rem); }
+  .hero-socials { display: flex; flex-wrap: wrap; justify-content: end; gap: .15rem .95rem; }
+  .hero-socials a { gap: .4rem; min-block-size: 2.75rem; }
+  .intro-layout { grid-template-columns: minmax(0, 1fr); }
+  .build-index { position: static; }
+  .showcase-slide { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .showcase-visual { justify-self: start; }
+  .showcase-visual .project-visual { aspect-ratio: 1.6; transform: perspective(1200px) rotateY(8deg); }
+  .showcase-copy { gap: .6rem; }
+  .showcase-controls { margin-top: 1rem; }
+  .build-grid, .about-details, .testimonial-layout { grid-template-columns: minmax(0, 1fr); }
+  .about-graphic { width: 100%; min-height: 11rem; aspect-ratio: 2.15; grid-row: 2; }
+  .about-orbit { width: min(30%, 12rem); }
+  .testimonial-controls { flex-direction: row; }
+  .contact-card { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+}
+@media (max-width: 33rem) {
+  .header-inner { padding-top: .55rem; row-gap: .04rem; }
+  .main-nav { grid-column: 1 / -1; min-inline-size: 0; flex-wrap: wrap; justify-content: end; gap: 0 .8rem; }
+  .main-nav a { padding: .36rem 0 .58rem; }
+  .contact-fields { grid-template-columns: minmax(0, 1fr); }
+  .contact-card { padding-block-end: 1.25rem; }
+  .work-head { gap: 1.1rem; margin-bottom: 1.25rem; }
+  .button { min-height: 2.85rem; }
+  .button-outline { min-height: 2.46rem; }
+  .filter-bar button { padding-inline: .56rem; }
+  .showcase-count { display: none; }
+  .screen-gallery { --screen-h: clamp(13rem, 50dvh, 20rem); }
+}

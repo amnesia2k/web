@@ -1,0 +1,43 @@
+/* Entrance and dialog motion (only when motion is allowed). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-in {
+    from { opacity: 0; translate: 0 var(--rise-distance, .78rem); }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes hero-scroll {
+    to { transform: translateX(-50%); }
+  }
+  .hero-type-track { animation: hero-scroll 38s linear infinite; }
+
+  @keyframes scroll-wheel {
+    0% { opacity: 0; translate: 0 0; }
+    25% { opacity: 1; }
+    70%, 100% { opacity: 0; translate: 0 .8rem; }
+  }
+  .scroll-wheel { animation: scroll-wheel 1.8s var(--ease-out) infinite; }
+
+  /* Hero entrance when the opening animation doesn't play (return visits,
+     deep links). While it plays, or once it's done, Motion owns the hero. */
+  html:not([data-intro="play"], [data-intro="done"]) .hero-copy > * { animation: rise-in .64s var(--ease-out) backwards; }
+  html:not([data-intro="play"], [data-intro="done"]) .hero-socials { animation-delay: .11s; }
+
+  /* Section reveals are handled by Motion (components/motion/Reveal.tsx). */
+
+  .project-dialog {
+    opacity: 0; transform: translateY(1.25rem) scale(.97); pointer-events: none;
+    transition: opacity .24s ease, transform .32s var(--ease-out), display .32s allow-discrete, overlay .32s allow-discrete;
+  }
+  .project-dialog[open] { opacity: 1; transform: none; pointer-events: auto; }
+  .project-dialog::backdrop { opacity: 0; pointer-events: none; transition: opacity .24s ease, display .32s allow-discrete, overlay .32s allow-discrete; }
+  .project-dialog[open]::backdrop { opacity: 1; pointer-events: auto; }
+  .project-dialog[open] .screen-gallery { animation: rise-in .43s .055s var(--ease-out) both; }
+  .project-dialog[open] .dialog-content { animation: rise-in .43s .11s var(--ease-out) both; }
+  /* A new set of screens (tab switch) slides in. */
+  .screen-strip { animation: rise-in .3s var(--ease-out) backwards; }
+
+  @starting-style {
+    .project-dialog[open] { opacity: 0; transform: translateY(1.25rem) scale(.97); }
+    .project-dialog[open]::backdrop { opacity: 0; }
+  }
+}

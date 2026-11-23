@@ -1,0 +1,28 @@
+/* About */
+.about-body { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; padding-block: .75rem min(clamp(3rem, 7vw, 6rem), 3svh); }
+.about-statement {
+  margin-block: min(clamp(1.25rem, 3.5vw, 3rem), 3svh); font-size: clamp(2.4rem, min(8vw, 11svh), 7.2rem);
+  line-height: 1.04; letter-spacing: -.057em; text-wrap: balance;
+}
+.about-line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; } /* mask for the line reveal */
+.about-line > span { display: block; }
+.about-details { display: grid; align-items: center; grid-template-columns: minmax(0, .64fr) minmax(0, 1fr); gap: clamp(1.5rem, 6.5vw, 6rem); }
+.about-graphic {
+  display: grid; place-items: center; border: 1px solid #bbc4a0; background: #e8ecd8;
+  border-radius: 1rem; min-height: min(17rem, 34svh); max-height: 40svh; aspect-ratio: 1.4;
+  background-image: radial-gradient(#5d6e4b50 .8px, transparent .8px); background-size: 17px 17px;
+}
+.about-orbit {
+  display: grid; place-items: center; position: relative; width: min(63%, 15rem); aspect-ratio: 1;
+  border: 1px solid #8c9870; border-radius: 50%;
+}
+.about-orbit::before, .about-orbit::after { content: ""; position: absolute; width: 77%; height: 77%; border: 1px solid #a8b28d; border-radius: 50%; }
+.about-orbit::after { width: 53%; height: 53%; }
+.about-orbit > span { position: relative; z-index: 1; color: var(--forest); font: 600 clamp(4.5rem, 9vw, 8rem)/1 var(--display); letter-spacing: -.14em; padding: .23em .13em 0 0; }
+.about-orbit > span b { color: #697947; font-weight: inherit; }
+.about-orbit > i { position: absolute; width: .9rem; height: .9rem; background: #536340; border-radius: 50%; }
+.about-orbit > i:nth-child(1) { top: 9%; left: 14%; }
+.about-orbit > i:nth-child(2) { top: 16%; right: 21%; background: #c8a476; }
+.about-orbit > i:nth-child(3) { bottom: 15%; right: 11%; width: 1.22rem; height: 1.22rem; background: var(--lime); border: 1px solid #748252; }
+.about-copy { color: var(--muted); max-width: 39rem; font-size: 1.05rem; }
+.about-copy > p + p { margin-top: 1rem; }

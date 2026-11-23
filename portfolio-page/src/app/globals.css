@@ -1,0 +1,40 @@
+/*
+ * Tailwind is loaded without its Preflight reset on purpose. The original
+ * site's own reset lives in styles/base.css and the design depends on it.
+ * Theme tokens and utilities are still available (bg-paper, text-leaf,
+ * font-display, ...) for new work.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Component styles, in cascade order (opening.css = intro doors). */
+@import "../styles/base.css";
+@import "../styles/effects.css";
+@import "../styles/opening.css";
+@import "../styles/hero.css";
+@import "../styles/intro.css";
+@import "../styles/work.css";
+@import "../styles/build.css";
+@import "../styles/about.css";
+@import "../styles/testimonials.css";
+@import "../styles/contact.css";
+@import "../styles/project.css";
+@import "../styles/project-page.css";
+@import "../styles/motion.css";
+@import "../styles/responsive.css";
+@import "../styles/reduced-motion.css";
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--white);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-lime: var(--lime);
+  --color-forest: var(--forest);
+  --font-display: var(--display);
+  --font-sans: var(--body);
+  --font-mono: var(--mono);
+}

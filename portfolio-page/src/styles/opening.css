@@ -1,0 +1,47 @@
+/*
+ * Opening animation (components/intro/IntroDoors.tsx).
+ * Hidden unless the pre-paint script set <html data-intro="play">.
+ */
+.opening { display: none; }
+
+html[data-intro="play"] .opening {
+  display: block; position: fixed; inset: 0; z-index: 40; overflow: hidden;
+  pointer-events: none;
+  /* Failsafe: if the JavaScript never arrives, get out of the way. GSAP
+     cancels this as soon as it takes over. */
+  animation: opening-failsafe .01s 5s forwards;
+}
+@keyframes opening-failsafe { to { visibility: hidden; opacity: 0; } }
+
+/* Two panels meeting on the top-right to bottom-left diagonal. They overlap
+   by a pixel so no hairline shows along the seam. */
+.opening-panel { position: absolute; inset: 0; background: #191f18; will-change: transform; }
+.opening-panel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(#dce88f1f .65px, transparent .65px) 0 0 / 15px 15px;
+}
+.opening-panel-a { clip-path: polygon(0 0, calc(100% + 1px) 0, 0 calc(100% + 1px)); }
+.opening-panel-b { clip-path: polygon(100% -1px, 100% 100%, -1px 100%); background: #1d241c; }
+
+/* The lime seam along the top-right to bottom-left diagonal. 200vmax is
+   always longer than the screen's diagonal (the overlay clips the rest);
+   IntroDoors sets --seam-angle from the window size. GSAP draws it outward
+   from the centre (scaleX). */
+.opening-seam {
+  position: absolute; top: 50%; left: 50%;
+  width: 200vmax; height: 1.5px;
+  translate: -50% -50%; rotate: var(--seam-angle, -32deg);
+}
+.opening-seam-line {
+  height: 100%; background: var(--lime); transform: scaleX(0);
+  box-shadow: 0 0 12px #dce88f80;
+}
+
+.opening-logo {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  display: grid; place-content: center; grid-auto-flow: column; align-items: baseline;
+  width: clamp(4rem, 9vw, 5.5rem); aspect-ratio: 1; border-radius: 22%;
+  background: var(--lime); color: var(--forest); opacity: 0;
+  font: 600 clamp(2.6rem, 6vw, 3.6rem)/1 var(--display); letter-spacing: -.075em;
+  box-shadow: 0 0 0 .5rem #191f18, 0 18px 50px #0006;
+}
