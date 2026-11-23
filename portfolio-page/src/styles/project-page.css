@@ -32,7 +32,11 @@
 .project-pager a:hover { border-color: #a5ac97; background: #e9edda; }
 .project-pager strong { font: 600 clamp(1.2rem, 2.4vw, 1.6rem)/1.15 var(--display); letter-spacing: -.045em; }
 
-.project-page-footer { background: #191f18; color: var(--paper); }
+/* Room above the copyright bar for the footer wordmark that sits behind it. */
+.project-page-footer {
+  isolation: isolate; overflow: clip; padding-top: clamp(4.5rem, min(30vw, 26svh), 26rem);
+  background: #191f18; color: var(--paper);
+}
 
 .not-found-body { display: grid; justify-items: start; gap: 1rem; padding-block: clamp(3rem, 10vw, 8rem); }
 .not-found-body h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: 1; }

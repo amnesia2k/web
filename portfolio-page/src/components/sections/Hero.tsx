@@ -6,6 +6,9 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 import { site, socials } from "@/content/site";
 
 export function Hero() {
+  // Split so phones can stack the first and last name.
+  const [firstName, ...rest] = site.name.split(" ");
+
   return (
     <section className="hero" aria-labelledby="hero-name">
       <div className="hero-stage">
@@ -34,7 +37,7 @@ export function Hero() {
               {site.role}
             </HeroItem>
             <HeroItem as="h1" index={1} id="hero-name">
-              {site.name}
+              <span>{firstName}</span> <span>{rest.join(" ")}</span>
             </HeroItem>
           </div>
           <ul className="hero-socials" role="list" aria-label="Social profiles">

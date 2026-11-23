@@ -3,11 +3,13 @@
   --section-surface: #191f18;
   --section-label-color: var(--lime);
   background: var(--section-surface); color: var(--paper);
+  /* The footer's wordmark sits behind everything here (z-index: -1). */
+  isolation: isolate; overflow: clip;
 }
 .contact-card {
   display: grid; flex: 1 0 auto; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
   align-content: center; align-items: center; gap: clamp(1.7rem, 5.5vw, 5rem);
-  padding-block: clamp(1.6rem, 4vw, 3rem) clamp(2.7rem, 6vw, 5rem);
+  padding-block: clamp(1.25rem, 3svh, 3rem) clamp(.5rem, 2svh, 1.5rem);
 }
 .contact-card .section-head > p:not(.eyebrow) { color: #d6dfcf; max-width: 28rem; }
 .contact-card h2 { font-size: clamp(2.65rem, 6.4vw, 6.2rem); line-height: .98; text-wrap: initial; }
@@ -45,10 +47,23 @@
 .form-field-message { grid-column: 1 / -1; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .58rem 1rem; margin-top: .95rem; }
 .form-status { flex: 1 1 13rem; font-size: .9rem; color: #d6dfcf; }
-.site-footer { color: #d6dfcf; font-size: .9rem; }
-.footer-inner { display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.35rem 2rem; border-top: 1px solid #82907475; }
-.site-footer a { font-weight: 620; text-decoration: none; }
-.site-footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
+/* Footer: a slim copyright bar at the very bottom, with the giant outlined
+   wordmark behind it, its letters standing on the page's bottom edge. */
+.site-footer { position: relative; color: #d6dfcf; font-size: .85rem; }
+.footer-muted { color: #9aa58e; }
+.footer-wordmark {
+  position: absolute; z-index: -1; inset: auto 0 calc(-.06em + 2px);
+  margin: 0; text-align: center; user-select: none; pointer-events: none;
+  font: 600 clamp(5rem, min(34vw, 30svh), 30rem)/.92 var(--display); letter-spacing: -.08em;
+  color: transparent; -webkit-text-stroke: 1.15px #dce88f66;
+}
+.footer-wordmark span { color: var(--lime); -webkit-text-stroke: 0; }
+@media (forced-colors: active) { .footer-wordmark { color: CanvasText; } }
+.footer-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem;
+  padding-block: .9rem; border-top: 1px solid #82907475;
+}
+.footer-bottom p { margin: 0; }
 .form-field [aria-invalid="true"] { border-color: #e7a27c; }
 .form-error { color: #f0c3a6; font-size: .85rem; }
 .form-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

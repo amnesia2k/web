@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { navigation } from "@/content/site";
+import { navigation, socials } from "@/content/site";
+import { HomeLink } from "./HomeLink";
+import { MobileMenu } from "./MobileMenu";
 
 type SiteHeaderProps = {
   /** `home` sits over the dark hero; `page` is for standalone pages. */
@@ -13,9 +15,9 @@ export function SiteHeader({ variant = "home" }: SiteHeaderProps) {
     <header className={onHome ? "site-header" : "site-header site-header-page"}>
       <div className="shell header-inner">
         {onHome ? (
-          <a className="wordmark" href="#top" aria-label="Ola, home">
+          <HomeLink className="wordmark" label="Ola, home">
             <Wordmark />
-          </a>
+          </HomeLink>
         ) : (
           <Link className="wordmark" href="/" aria-label="Ola, home">
             <Wordmark />
@@ -34,6 +36,10 @@ export function SiteHeader({ variant = "home" }: SiteHeaderProps) {
             ),
           )}
         </nav>
+        <MobileMenu
+          links={navigation.map((item) => ({ label: item.label, href: onHome ? `#${item.hash}` : `/#${item.hash}` }))}
+          socials={socials}
+        />
       </div>
     </header>
   );

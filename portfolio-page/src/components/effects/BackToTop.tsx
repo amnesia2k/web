@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { clearHash } from "@/lib/clear-hash";
 
 /**
  * Floating "back to top" arrow. The header only exists at the top of the
@@ -26,7 +27,9 @@ export function BackToTop() {
 
   function scrollToTop() {
     // Smooth or instant comes from CSS `scroll-behavior`, which is already
-    // turned off for prefers-reduced-motion. No hash lands in the URL.
+    // turned off for prefers-reduced-motion. Any "#section" left in the URL
+    // by the nav is cleared, since the page is back at the top.
+    clearHash();
     window.scrollTo({ top: 0 });
     // The button hides at the top, so hand focus to the start of the page
     // (the wordmark) for keyboard users instead of dropping it on <body>.
