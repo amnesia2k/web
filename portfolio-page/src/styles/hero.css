@@ -39,6 +39,9 @@
 .hero-type-track > span { min-width: 100vw; padding-inline-end: .42em; }
 .hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem 1.65rem; }
 .hero-copy .eyebrow { color: var(--lime); }
+/* A soft dark shadow lifts the role and name off the portrait and ticker. */
+.hero-copy .eyebrow { text-shadow: 0 2px 3px #000000d9, 0 4px 14px #000000b3; }
+.hero h1 { text-shadow: 0 4px 6px #000000b3, 0 12px 24px #000000cc, 0 24px 56px #000000b3; }
 .location-mark { width: .68rem; height: .68rem; border: 1.5px solid currentColor; border-radius: 50% 50% 50% 1px; transform: rotate(-45deg); }
 .hero h1 { margin-top: .55rem; font-size: clamp(3rem, 7.35vw, 7.5rem); line-height: .98; letter-spacing: -.065em; }
 .hero-socials {
