@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
     // Sanity images are resized by Sanity's CDN (see src/sanity/lib/image.ts),
     // so Next only needs to allow the host.
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+    // Cache optimized images for a year. Safe because image URLs are
+    // content-addressed: a new upload gets a new URL rather than reusing one.
+    minimumCacheTTL: 31536000,
   },
   turbopack: {
     rules: {

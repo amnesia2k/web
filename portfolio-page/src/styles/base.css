@@ -22,6 +22,8 @@ body:has(dialog[open]) { overflow: hidden; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.057em; }
 a { color: inherit; }
+/* Brand text highlight: forest ink on lime, readable on light and dark sections. */
+::selection { background: var(--lime); color: var(--forest); text-shadow: none; }
 button { color: inherit; font: inherit; cursor: pointer; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :is(button, a, input, textarea, [tabindex]):focus-visible { outline: 3px solid #966337; outline-offset: 4px; }
