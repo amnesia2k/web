@@ -363,13 +363,14 @@ export type DOMAINS_QUERY_RESULT = Array<{
 
 // Source: ../portfolio-page/src/sanity/queries/index.ts
 // Variable: TESTIMONIALS_QUERY
-// Query: *[_type == "testimonial"] | order(order asc, _createdAt asc){    _id,    quote,    name,    role,    "project": project->title  }
+// Query: *[_type == "testimonial"] | order(order asc, _createdAt asc){    _id,    quote,    name,    role,    "project": project->title,    "projectSlug": project->slug.current  }
 export type TESTIMONIALS_QUERY_RESULT = Array<{
   _id: string;
   quote: string | null;
   name: string | null;
   role: string | null;
   project: string | null;
+  projectSlug: string | null;
 }>;
 
 // Query TypeMap
@@ -379,7 +380,7 @@ declare global {
     '\n  *[_type == "project" && defined(slug.current)] | order(order asc, _createdAt asc){\n    _id,\n    title,\n    "slug": slug.current,\n    description,\n    role,\n    "domains": domains[]->{ title, "slug": slug.current },\n    cardColor{ mode, preset, background, pattern },\n    mainImage{\n      alt,\n      "image": asset{\n        crop,\n        hotspot,\n        "asset": asset->{ _id, metadata{ lqip, dimensions{ width, height } } }\n      }\n    },\n    gallery[]{\n      _key,\n      alt,\n      "image": asset{\n        crop,\n        hotspot,\n        "asset": asset->{ _id, metadata{ lqip, dimensions{ width, height } } }\n      }\n    },\n    stack,\n    links[]{ label, url }\n  }\n': PROJECTS_QUERY_RESULT;
     '\n  *[_type == "project" && defined(slug.current)].slug.current\n': PROJECT_SLUGS_QUERY_RESULT;
     '\n  *[_type == "domain" && defined(slug.current) && count(*[_type == "project" && references(^._id)]) > 0]\n    | order(order asc, title asc){\n    title,\n    "slug": slug.current\n  }\n': DOMAINS_QUERY_RESULT;
-    '\n  *[_type == "testimonial"] | order(order asc, _createdAt asc){\n    _id,\n    quote,\n    name,\n    role,\n    "project": project->title\n  }\n': TESTIMONIALS_QUERY_RESULT;
+    '\n  *[_type == "testimonial"] | order(order asc, _createdAt asc){\n    _id,\n    quote,\n    name,\n    role,\n    "project": project->title,\n    "projectSlug": project->slug.current\n  }\n': TESTIMONIALS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

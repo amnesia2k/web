@@ -47,6 +47,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
         name,
         role: item.role?.trim() ?? "",
         project: item.project?.trim() || undefined,
+        projectSlug: item.projectSlug ?? undefined,
       },
     ];
   });

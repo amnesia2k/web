@@ -34,7 +34,7 @@ export default async function HomePage() {
           <Work projects={projects} domains={domains} />
           <Build projects={projects} />
           <About />
-          {testimonials.length ? <Testimonials testimonials={testimonials} /> : null}
+          {testimonials.length ? <Testimonials testimonials={testimonials} projects={projects} /> : null}
           <Contact />
         </main>
       </WorkFilterProvider>

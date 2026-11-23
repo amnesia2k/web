@@ -75,6 +75,7 @@ export const TESTIMONIALS_QUERY = defineQuery(`
     quote,
     name,
     role,
-    "project": project->title
+    "project": project->title,
+    "projectSlug": project->slug.current
   }
 `);

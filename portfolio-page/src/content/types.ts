@@ -65,6 +65,8 @@ export type Testimonial = {
   role: string;
   /** Title of the related project, shown above the quote. */
   project?: string;
+  /** Slug of the related project, used to show its cover beside the quote. */
+  projectSlug?: string;
 };
 
 export type Capability = {
