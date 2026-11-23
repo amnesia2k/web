@@ -58,6 +58,65 @@
 .hero-socials a:is(:hover, :focus-visible) { color: var(--lime); text-decoration: underline; }
 .hero-socials a:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; border-radius: .2rem; }
 
+/* Tablet and desktop: the socials become a floating rail on the right edge
+   of the hero, lined up with the end of the nav. Each one is a round glass
+   button showing just the icon. Hovering (or focusing) one pops it out to
+   the left into a leaf-green pill with its name, leaning slightly towards
+   the cursor (HeroSocialLink), while the others step back. A thin line and
+   a vertical "Find me" label sit above the stack. (Phones keep the row of
+   pills in responsive.css.) */
+@media (min-width: 46.0625rem) {
+  .hero-copy { grid-template-columns: minmax(0, 1fr); }
+  .hero-socials {
+    /* Full height and centred with flex (not translate, which the CSS
+       entrance animation in motion.css uses); only the buttons take clicks. */
+    position: absolute; z-index: 1; inset-block: 0; inset-inline-end: max(3.25rem, (100% - 76rem) / 2);
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: .7rem;
+    pointer-events: none;
+  }
+  .hero-socials li { pointer-events: auto; }
+  /* "Find me", read bottom to top, with a short line fading down towards the
+     buttons. Physical sides because of the vertical text and 180° turn:
+     the top padding (where the line is drawn) ends up underneath. */
+  .hero-socials::before {
+    content: "Find me" / "";
+    margin: 0 calc((3rem - .68rem) / 2) .35rem 0; padding: 4.4rem 0 0;
+    writing-mode: vertical-rl; rotate: 180deg;
+    font: 600 .68rem/1 var(--mono); letter-spacing: .24em; text-transform: uppercase;
+    color: #f8f7f18c; text-shadow: 0 1px 6px #0009;
+    background: linear-gradient(#f8f7f100, #f8f7f166) 50% 0 / 1px 3.6rem no-repeat;
+  }
+  .hero-socials li { justify-content: flex-end; }
+  .hero-socials a {
+    --mx: 0px; --my: 0px;
+    position: relative; gap: 0; min-block-size: 3rem; padding: 0; border-radius: 999px;
+    border: 1px solid #f8f7f12e; background: #191f1873; color: var(--paper);
+    backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    box-shadow: 0 8px 24px -10px #000c, inset 0 1px 0 #f8f7f114;
+    text-shadow: none; text-decoration: none;
+    translate: var(--mx) var(--my);
+    transition:
+      background-color .3s ease, border-color .3s ease, color .2s ease, box-shadow .3s ease,
+      opacity .3s ease, translate .35s var(--ease-out), scale .3s var(--ease-out);
+  }
+  .hero-socials svg { inline-size: 1.05rem; block-size: 1.05rem; margin-inline: calc((3rem - 2px - 1.05rem) / 2); }
+  .hero-socials a > span {
+    max-inline-size: 0; overflow: hidden; opacity: 0; white-space: nowrap;
+    font-size: .9rem; font-weight: 650; letter-spacing: .01em;
+    transition: max-inline-size .45s var(--ease-out), opacity .25s ease, padding .45s var(--ease-out);
+  }
+  .hero-socials a:is(:hover, :focus-visible) {
+    border-color: var(--leaf); background: var(--leaf); color: var(--white); text-decoration: none;
+    box-shadow: 0 12px 30px -8px #7d8f45b3, inset 0 1px 0 #f8f7f12e;
+    scale: 1.04;
+  }
+  .hero-socials a:is(:hover, :focus-visible) > span { max-inline-size: 8rem; padding-inline-start: 1.2rem; opacity: 1; }
+  /* Move between them without losing the lean: only the one you're on moves. */
+  .hero-socials a:not(:hover) { translate: 0 0; }
+  .hero-socials:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) { opacity: .5; }
+  .hero-socials a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; border-radius: 999px; }
+}
+
 /* The hero's scroll cue floats over the portrait (base styles in effects.css). */
 .hero-scroll-cue {
   position: absolute; z-index: 1; inset: auto 0 clamp(1.1rem, 3.5svh, 2.4rem);

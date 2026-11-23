@@ -33,7 +33,26 @@
   .hero-socials a:is(:hover, :focus-visible) { border-color: var(--lime); text-decoration: none; }
   .hero-socials a:focus-visible { border-radius: 999px; }
   .intro-layout { grid-template-columns: minmax(0, 1fr); }
-  .build-index { position: static; }
+  /* What I build on phones: the heading, intro and pills stay pinned at the
+     top while only the Web / Server / Mobile panels scroll up beneath them.
+     The block is full-bleed forest so the panels pass cleanly underneath,
+     with a short fade at its lower edge. Pill jumps land each panel just
+     below it (--build-index-h is measured in BuildLinks). */
+  .build-grid { row-gap: 1.25rem; }
+  .build-index {
+    position: sticky; inset-block-start: 0; z-index: 2;
+    margin-inline: -1.25rem; padding: 1rem 1.25rem 1.1rem;
+    background: var(--forest);
+  }
+  .build-index::after {
+    content: ""; position: absolute; inset: 100% 0 auto; height: 1.5rem;
+    background: linear-gradient(var(--forest), #25322400); pointer-events: none;
+  }
+  .build-index.section-head h2 { margin-top: 0; font-size: clamp(2.3rem, 11vw, 3rem); }
+  .build-index.section-head > p:not(.eyebrow) { margin-top: .5rem; font-size: .95rem; line-height: 1.5; }
+  .build-links { margin-top: 1rem; }
+  .build-links a { min-height: 2.5rem; }
+  .cap-panel { scroll-margin-block-start: calc(var(--build-index-h, 16rem) + 1rem); }
   .showcase-slide { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .showcase-visual { justify-self: start; }
   .showcase-visual .project-visual { aspect-ratio: 1.6; transform: perspective(1200px) rotateY(8deg); }

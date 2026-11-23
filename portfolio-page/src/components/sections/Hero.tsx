@@ -1,6 +1,7 @@
 import Image from "next/image";
 import portrait from "@/assets/ola-portrait.webp";
 import { HeroItem } from "@/components/motion/HeroItem";
+import { HeroSocialLink } from "@/components/sections/HeroSocialLink";
 import { ScrollCue } from "@/components/ui/ScrollCue";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { site, socials } from "@/content/site";
@@ -43,10 +44,10 @@ export function Hero() {
           <ul className="hero-socials" role="list" aria-label="Social profiles">
             {socials.map((social, index) => (
               <HeroItem as="li" index={index + 2} key={social.href}>
-                <a href={social.href} target="_blank" rel="noopener noreferrer">
+                <HeroSocialLink href={social.href}>
                   <SocialIcon icon={social.icon} />
                   <span>{social.label}</span>
-                </a>
+                </HeroSocialLink>
               </HeroItem>
             ))}
           </ul>

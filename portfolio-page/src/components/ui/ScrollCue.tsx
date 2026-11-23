@@ -4,8 +4,8 @@ import type { MouseEvent } from "react";
 import { HeroItem } from "@/components/motion/HeroItem";
 
 /**
- * Mouse-shaped scroll cue at the foot of a section. The wheel dot drifts
- * down on a loop; clicking it scrolls to the next section (no #hash, so
+ * Mouse-shaped scroll cue at the foot of a section. The wheel dot rises
+ * up on a loop; clicking it scrolls to the next section (no #hash, so
  * the URL stays clean). It takes the section's text colour, so it works
  * on light and dark sections alike.
  *

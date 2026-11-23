@@ -18,6 +18,9 @@
   font-weight: 650; text-decoration: none;
 }
 .build-links a:hover { background: var(--lime); color: var(--ink); }
+/* The pill for the panel in view (set by BuildLinks). */
+.build-links a[aria-current="true"] { border-color: var(--leaf); background: var(--leaf); color: var(--white); }
+.build-links a[aria-current="true"]:hover { background: #647534; color: var(--white); }
 .cap-panels { display: grid; gap: clamp(2.8rem, 5.5vw, 4.9rem); }
 .cap-panel { scroll-margin-block-start: 4.1rem; }
 .cap-panel h3 { font-size: clamp(2.25rem, 4.4vw, 4.25rem); line-height: 1.05; }

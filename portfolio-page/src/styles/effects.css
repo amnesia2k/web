@@ -129,7 +129,7 @@
 body:has(dialog[open]) .back-to-top { opacity: 0; visibility: hidden; }
 
 /* Scroll cue (components/ui/ScrollCue.tsx): an outlined mouse whose wheel
-   dot drifts down and fades, on a loop. Sits at the foot of each section
+   dot rises up from the bottom and fades, on a loop. Sits at the foot of each section
    but the last, in the section's own text colour. */
 .scroll-cue {
   align-self: center; width: fit-content; margin: auto auto clamp(1rem, 3svh, 2rem);
@@ -148,6 +148,6 @@ body:has(dialog[open]) .back-to-top { opacity: 0; visibility: hidden; }
   border: 1.5px solid currentColor; border-radius: 999px;
 }
 .scroll-wheel {
-  position: absolute; top: .4rem; left: 50%; width: .3rem; height: .3rem; margin-left: -.15rem;
+  position: absolute; top: 1.2rem; left: 50%; width: .3rem; height: .3rem; margin-left: -.15rem;
   border-radius: 50%; background: currentColor;
 }
