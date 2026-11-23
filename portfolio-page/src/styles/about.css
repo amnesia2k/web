@@ -4,7 +4,9 @@
   margin-block: min(clamp(1.25rem, 3.5vw, 3rem), 3svh); font-size: clamp(2.4rem, min(8vw, 11svh), 7.2rem);
   line-height: 1.04; letter-spacing: -.057em; text-wrap: balance;
 }
-.about-line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; } /* mask for the line reveal */
+/* Mask for the line reveal. `clip`, not `hidden`, so it isn't a scroll
+   container and scroll-driven accents (the squiggle) still animate inside. */
+.about-line { display: block; overflow: clip; padding-bottom: .2em; margin-bottom: -.2em; }
 .about-line > span { display: block; }
 .about-details { display: grid; align-items: center; grid-template-columns: minmax(0, .64fr) minmax(0, 1fr); gap: clamp(1.5rem, 6.5vw, 6rem); }
 .about-graphic {

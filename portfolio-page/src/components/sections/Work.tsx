@@ -1,4 +1,5 @@
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { Rich } from "@/components/ui/Rich";
 import { AccentPeriod } from "@/components/ui/AccentPeriod";
 import { FilterBar } from "@/components/work/FilterBar";
 import { WorkShowcase } from "@/components/work/WorkShowcase";
@@ -16,7 +17,9 @@ export function Work({ projects, domains }: { projects: Project[]; domains: Doma
             {workSection.heading}
             <AccentPeriod />
           </RevealItem>
-          <RevealItem as="p">{workSection.body}</RevealItem>
+          <RevealItem as="p">
+            <Rich text={workSection.body} />
+          </RevealItem>
         </div>
         <RevealItem>
           <FilterBar projects={projects} domains={domains} />

@@ -1,0 +1,50 @@
+/* Depth: shadows that lift key elements off the page. Kept in one place so
+   the light and dark sections stay consistent. Shadows on the light paper
+   are tinted forest green, not grey, so they read as part of the palette. */
+
+/* Header over the hero portrait: keep the logo and links legible on the photo. */
+.site-header:not(.site-header-page) :is(.wordmark, .main-nav a) { text-shadow: 0 1px 2px #0009, 0 2px 12px #0006; }
+.site-header:not(.site-header-page) .logo-mark { box-shadow: 0 4px 14px #0007; text-shadow: none; }
+.site-header:not(.site-header-page) .menu-toggle { box-shadow: 0 6px 18px #0006; text-shadow: 0 1px 6px #0008; }
+
+/* Hero socials sit on the portrait too. */
+.hero-socials a { text-shadow: 0 1px 2px #000c, 0 2px 10px #0009; }
+
+/* Work: the active filter, the arrows and the tech chips get a gentle lift. */
+.filter-bar { box-shadow: inset 0 1px 2px #2228150d; }
+.filter-bar button[aria-pressed="true"] { box-shadow: 0 4px 12px -2px #25322466; }
+.showcase-arrows button { box-shadow: 0 2px 6px #2228150f, 0 8px 18px -8px #22281533; }
+.showcase-arrows button:hover { box-shadow: 0 10px 22px -8px #25322480; }
+.project-tech li { background: var(--white); box-shadow: 0 1px 2px #2228150d, 0 3px 8px -4px #2228151f; }
+
+/* Capabilities (dark): pills glow faintly leaf green when hovered. */
+.build-links a { transition: background-color .18s ease, color .18s ease, box-shadow .25s ease; }
+.build-links a:hover { box-shadow: 0 6px 22px -6px #7d8f4599; }
+
+/* About: the orbit card floats a little, and the "o" casts a soft shadow. */
+.about-graphic { box-shadow: 0 1px 2px #2228150f, 0 24px 48px -28px #2228154d; }
+.about-orbit > span { text-shadow: 0 10px 22px #22281533; }
+.about-orbit > i { box-shadow: 0 3px 8px #2228152e; }
+
+/* Testimonials: the selected dot pops. */
+.testimonial-controls button[aria-pressed="true"] { box-shadow: 0 6px 16px -4px #25322473; }
+
+/* Contact (dark): the form card sits forward with a faint top highlight,
+   and the send button glows leaf green. */
+.contact-card h2 { text-shadow: 0 10px 34px #0008; }
+.contact-form { box-shadow: inset 0 1px 0 #f8f7f114, 0 30px 70px -30px #000c; }
+.contact-form .button-ink {
+  box-shadow: 0 8px 24px -8px #7d8f4599;
+  transition: background-color .18s ease, box-shadow .25s ease, transform .18s ease;
+}
+.contact-form .button-ink:hover { box-shadow: 0 12px 30px -8px #7d8f45cc; transform: translateY(-1px); }
+
+/* Mobile menu and hero social pills (phones). */
+@media (max-width: 46rem) {
+  .hero-socials a { box-shadow: 0 6px 18px #0006; }
+  .mobile-menu-close { box-shadow: 0 6px 18px -4px #7d8f4599; }
+}
+
+@media (forced-colors: active) {
+  * { box-shadow: none !important; text-shadow: none !important; }
+}

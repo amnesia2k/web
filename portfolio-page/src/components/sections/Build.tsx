@@ -1,4 +1,5 @@
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { Rich } from "@/components/ui/Rich";
 import { AccentPeriod } from "@/components/ui/AccentPeriod";
 import { ProjectAnchorLink } from "@/components/work/ProjectAnchorLink";
 import { capabilities } from "@/content/capabilities";
@@ -20,7 +21,9 @@ export function Build({ projects }: { projects: Project[] }) {
               {buildSection.heading}
               <AccentPeriod />
             </RevealItem>
-            <RevealItem as="p">{buildSection.body}</RevealItem>
+            <RevealItem as="p">
+              <Rich text={buildSection.body} />
+            </RevealItem>
             <RevealItem as="nav" className="build-links" aria-label="Engineering areas">
               {capabilities.map((capability) => (
                 <a key={capability.id} href={`#${capability.id}`}>

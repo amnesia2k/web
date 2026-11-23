@@ -26,28 +26,28 @@ export const navigation = [
 
 /** The Introduction's heading. Location, statement and body come from Sanity. */
 export const introSection = {
-  heading: "Hi, I’m Ola",
+  heading: "Hi, I’m ~Ola~",
 };
 
 export const workSection = {
   heading: "Work",
-  body: "Things I’ve built and shipped, on the web, on mobile and behind the scenes.",
+  body: "Things I’ve ~built and shipped~, on the web, on mobile and behind the scenes.",
 };
 
 export const buildSection = {
   heading: "What I build",
-  body: "From browser audio and delivery APIs to the way a mobile app handles a dropped connection.",
+  body: "From browser audio and delivery APIs to the way a mobile app handles a ==dropped connection==.",
 };
 
 export const about = {
-  statement: ["I look for the part", "that can be simpler"],
+  statement: ["I look for the part", "that can be ~simpler~"],
   paragraphs: [
-    "Before working in software, I worked in administration at Woollen & Synthetic Textile Mfg. Ltd. That experience taught me to pay attention to how a task gets done, where it slows down, and who has to pick it up next.",
-    "I bring that same curiosity to engineering. I enjoy moving between an interface, the API behind it, and the deployment that gets it into someone’s hands. I also like tinkering with new tools just to see what I can make with them.",
+    "Before working in software, I worked in administration at Woollen & Synthetic Textile Mfg. Ltd. That experience taught me to pay attention to ==how a task gets done==, where it slows down, and who has to pick it up next.",
+    "I bring that same ~curiosity~ to engineering. I enjoy moving between an interface, the API behind it, and the deployment that gets it into someone’s hands. I also like tinkering with new tools just to see what I can make with them.",
   ],
 };
 
 export const contact = {
   heading: ["Let’s build", "something."],
-  body: "Have a project in mind or a team I should meet? I’d love to hear what you’re building.",
+  body: "Have a project in mind or a team I should meet? I’d love to hear ==what you’re building==.",
 };

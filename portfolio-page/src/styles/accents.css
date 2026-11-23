@@ -1,0 +1,55 @@
+/* Text accents (components/ui/Rich.tsx): a hand-drawn squiggle under
+   `~words~` and a marker highlight behind `==words==`. Both draw in as they
+   scroll into view where the browser supports scroll-driven animations,
+   and are simply shown everywhere else. */
+
+/* Squiggle: a repeating wave (SVG mask, filled with --squiggle) sized in em
+   so it scales from body copy up to display headings. */
+.squiggle {
+  --squiggle: var(--leaf);
+  position: relative; white-space: nowrap;
+}
+.squiggle::after {
+  content: ""; position: absolute; inset: auto -.04em -.2em; height: .3em;
+  background: var(--squiggle); pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='6' viewBox='0 0 16 6'%3E%3Cpath d='M0 3 Q4 .6 8 3 T16 3' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 50% / auto 100% repeat-x;
+}
+/* Headings: a thicker, tighter wave under the word. */
+:is(h1, h2, .about-statement) .squiggle::after { inset-block-end: -.04em; height: .1em; }
+/* Dark sections: a lighter tint of the leaf green so it shows on forest. */
+:is(.build-section, .contact-section, .hero) .squiggle { --squiggle: color-mix(in srgb, var(--leaf) 70%, var(--white)); }
+
+/* Marker: a leaf-green highlighter stroke behind the words, slightly ragged at the
+   ends and sitting low like a real highlighter pass. */
+.marker {
+  --marker: color-mix(in srgb, var(--leaf) 30%, transparent);
+  padding: .02em .18em; margin-inline: -.1em; border-radius: .3em .5em .35em .45em;
+  color: inherit;
+  background: linear-gradient(100deg, transparent .2em, var(--marker) .3em calc(100% - .3em), transparent calc(100% - .2em)) 0 85% / 100% 72% no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* On dark sections it is solid leaf green under light text. */
+:is(.build-section, .contact-section) .marker { --marker: var(--leaf); color: var(--white); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .squiggle::after {
+      clip-path: inset(0 100% 0 0);
+      animation: squiggle-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 35%;
+    }
+    .marker {
+      animation: marker-sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 35%;
+    }
+  }
+}
+@keyframes squiggle-draw { to { clip-path: inset(0 0 0 0); } }
+@keyframes marker-sweep { from { background-size: 0% 72%; } }
+
+@media (forced-colors: active) {
+  .squiggle::after { background: CanvasText; }
+  .marker { background: Mark; color: MarkText; }
+}

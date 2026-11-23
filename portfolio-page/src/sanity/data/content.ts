@@ -10,8 +10,8 @@ import { DOMAINS_QUERY, INTRO_QUERY, TESTIMONIALS_QUERY } from "../queries";
  */
 const INTRO_FALLBACK: Intro = {
   location: "Lagos, Nigeria",
-  statement: "I build software that brings ideas to life.",
-  body: "I’m a TypeScript fullstack engineer working across web, server, and mobile. I like turning messy requirements into software that feels simple to use.",
+  statement: "I build software that brings ~ideas~ to life.",
+  body: "I’m a TypeScript fullstack engineer working across web, server, and mobile. I like turning ==messy requirements== into software that feels simple to use.",
 };
 
 export async function getIntro(): Promise<Intro> {

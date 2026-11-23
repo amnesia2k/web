@@ -1,4 +1,5 @@
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { Rich } from "@/components/ui/Rich";
 import { AccentPeriod } from "@/components/ui/AccentPeriod";
 import { about } from "@/content/site";
 import { ScrollCue } from "@/components/ui/ScrollCue";
@@ -15,7 +16,7 @@ export function About() {
           {about.statement.map((line, index) => (
             <span className="about-line" key={line}>
               <RevealItem as="span" variant="mask">
-                {line}
+                <Rich text={line} />
                 {index === lastLine ? <AccentPeriod /> : null}
               </RevealItem>
             </span>
@@ -35,7 +36,7 @@ export function About() {
           <div className="about-copy">
             {about.paragraphs.map((paragraph) => (
               <RevealItem as="p" key={paragraph}>
-                {paragraph}
+                <Rich text={paragraph} />
               </RevealItem>
             ))}
           </div>

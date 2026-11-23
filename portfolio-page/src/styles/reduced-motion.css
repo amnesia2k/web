@@ -1,6 +1,7 @@
 /* Reduced motion overrides. Must stay last. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  .contact-form .button-ink:hover { transform: none; }
   .hero-type-track {
     justify-content: center; width: 100%; font-size: clamp(1.1rem, 4vw, 4rem); letter-spacing: -.03em;
     color: #dce88fac; -webkit-text-stroke: 0;

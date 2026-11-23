@@ -22,8 +22,8 @@ body:has(dialog[open]) { overflow: hidden; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.057em; }
 a { color: inherit; }
-/* Brand text highlight: forest ink on lime, readable on light and dark sections. */
-::selection { background: var(--lime); color: var(--forest); text-shadow: none; }
+/* Brand text highlight: white on the leaf green, readable on light and dark sections. */
+::selection { background: var(--leaf); color: var(--white); text-shadow: none; }
 button { color: inherit; font: inherit; cursor: pointer; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :is(button, a, input, textarea, [tabindex]):focus-visible { outline: 3px solid #966337; outline-offset: 4px; }
@@ -136,7 +136,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .mobile-menu-top .eyebrow { color: var(--lime); }
   .mobile-menu-close {
     display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
-    border: 0; border-radius: 3px 999px 999px 999px; background: var(--lime); color: var(--forest);
+    border: 0; border-radius: 3px 999px 999px 999px; background: var(--leaf); color: var(--white);
   }
   .mobile-menu-close svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .mobile-menu-links { margin: 0; padding: 0; list-style: none; }
