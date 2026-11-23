@@ -6,7 +6,7 @@ export const site = {
   role: "Fullstack Engineer",
   title: "Olatilewa Olatoye | Fullstack Software Engineer",
   description:
-    "Olatilewa Olatoye is a TypeScript fullstack software engineer working across web, backend, and mobile.",
+    "Olatilewa Olatoye is a TypeScript fullstack software engineer working across web, server, and mobile.",
   heroTicker: "Web · Server · Mobile",
   themeColor: "#f8f7f1",
 } as const;

@@ -21,11 +21,6 @@
 .build-links a { transition: background-color .18s ease, color .18s ease, box-shadow .25s ease; }
 .build-links a:hover { box-shadow: 0 6px 22px -6px #7d8f4599; }
 
-/* About: the orbit card floats a little, and the "o" casts a soft shadow. */
-.about-graphic { box-shadow: 0 1px 2px #2228150f, 0 24px 48px -28px #2228154d; }
-.about-orbit > span { text-shadow: 0 10px 22px #22281533; }
-.about-orbit > i { box-shadow: 0 3px 8px #2228152e; }
-
 /* Testimonials: the selected dot pops. */
 .testimonial-controls button[aria-pressed="true"] { box-shadow: 0 6px 16px -4px #25322473; }
 

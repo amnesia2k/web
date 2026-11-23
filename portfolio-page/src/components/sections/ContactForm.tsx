@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useState, type FormEvent } from "react";
+import { useActionState, useEffect, useRef, type FormEvent } from "react";
 import { sendContactMessage } from "@/app/actions/contact";
+import { notify } from "@/components/ui/Toast";
 import {
   contactLimits,
   initialContactState,
@@ -14,16 +15,34 @@ const fields: { name: ContactField; label: string; autoComplete?: string; type?:
   { name: "message", label: "Message" },
 ];
 
+const TOAST_ID = "contact-form";
+
 export function ContactForm() {
   const [state, formAction, pending] = useActionState(sendContactMessage, initialContactState);
-  // Hide a finished status as soon as the visitor edits the form again.
-  const [statusDismissed, setStatusDismissed] = useState(false);
+  // Who just wrote in, so the "sent" toast can thank them by name.
+  const sender = useRef({ name: "", email: "" });
 
   const fieldErrors = state.status === "error" ? state.fieldErrors : undefined;
   const values = state.status === "error" ? state.values : undefined;
-  let status = "";
-  if (pending) status = "Sending your message.";
-  else if (state.status !== "idle" && !statusDismissed) status = state.message;
+
+  // Each reply from the server turns the "Sending" toast into the result.
+  // (Toasts are announced to screen readers by Sonner's live region.)
+  useEffect(() => {
+    if (state.status === "idle") return;
+    if (state.status === "success") {
+      const firstName = sender.current.name.trim().split(/\s+/)[0];
+      notify({
+        id: TOAST_ID,
+        tone: "success",
+        title: "Message sent",
+        description: `Thanks${firstName ? `, ${firstName}` : ""}. I’ll get back to you${
+          sender.current.email ? ` at ${sender.current.email}` : ""
+        } soon.`,
+      });
+    } else {
+      notify({ id: TOAST_ID, tone: "error", title: "Message not sent", description: state.message });
+    }
+  }, [state]);
 
   // Mirror the old site: whitespace-only answers fail before submitting.
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -37,7 +56,9 @@ export function ContactForm() {
       element.reportValidity();
       return;
     }
-    setStatusDismissed(false);
+    const data = new FormData(form);
+    sender.current = { name: String(data.get("name") ?? ""), email: String(data.get("email") ?? "").trim() };
+    notify({ id: TOAST_ID, tone: "loading", title: "Sending your message", description: "This only takes a moment." });
   }
 
   return (
@@ -49,7 +70,6 @@ export function ContactForm() {
         if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
           event.target.setCustomValidity("");
         }
-        setStatusDismissed(true);
       }}
       aria-label="Send Ola a message"
     >
@@ -95,9 +115,6 @@ export function ContactForm() {
         <button className="button button-ink" type="submit" disabled={pending}>
           {pending ? "Sending…" : "Send message"}
         </button>
-        <p className="form-status" role="status" aria-atomic="true">
-          {status}
-        </p>
       </div>
     </form>
   );

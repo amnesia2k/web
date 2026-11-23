@@ -13,6 +13,10 @@
   --display: var(--font-gothic, "Gothic"), "Century Gothic", system-ui, sans-serif;
   --body: system-ui, -apple-system, sans-serif;
   --mono: ui-monospace, "DejaVu Sans Mono", monospace;
+  /* Page width: the space kept on each side of the content, and the widest
+     the content gets. Smaller screens set their own gutter (responsive.css). */
+  --shell-gutter: clamp(1.5rem, 3vw, 3.5rem);
+  --shell-max: 104rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -30,7 +34,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 
 
-.shell { width: min(100% - 6.5rem, 76rem); margin-inline: auto; }
+.shell { width: min(100% - 2 * var(--shell-gutter), var(--shell-max)); margin-inline: auto; }
 .sr-only, .skip-link:not(:focus) {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;

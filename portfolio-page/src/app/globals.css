@@ -1,6 +1,6 @@
 /*
  * Tailwind is loaded without its Preflight reset on purpose. The original
- * site's own reset lives in styles/base.css and the design relies on it.
+ * site's own reset lives in styles/base.css and the design depends on it.
  * Theme tokens and utilities are still available (bg-paper, text-leaf,
  * font-display, ...) for new work.
  */
@@ -23,6 +23,7 @@
 @import "../styles/project-page.css";
 @import "../styles/shadows.css";
 @import "../styles/accents.css";
+@import "../styles/toast.css";
 @import "../styles/motion.css";
 @import "../styles/responsive.css";
 @import "../styles/reduced-motion.css";

@@ -47,7 +47,6 @@
 .form-field textarea { resize: vertical; }
 .form-field-message { grid-column: 1 / -1; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .58rem 1rem; margin-top: .95rem; }
-.form-status { flex: 1 1 13rem; font-size: .9rem; color: #d6dfcf; }
 /* Footer: a slim copyright bar at the very bottom, with the giant outlined
    wordmark behind it, its letters standing on the page's bottom edge. */
 .site-footer { position: relative; color: #d6dfcf; font-size: .85rem; }

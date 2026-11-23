@@ -1,0 +1,76 @@
+/* Toasts (components/ui/Toast.tsx). Sonner handles placement, stacking,
+   swiping and announcing; everything you see is drawn here, in the same
+   language as the cards on the page: paper surface with a sage hairline
+   and forest-tinted shadow (like the GitHub card), leaf green accents, the
+   display face for the title and the droplet badge shape. It's light so
+   it stands out over the dark contact section it usually appears on. */
+[data-sonner-toaster] { --width: min(25rem, calc(100vw - 2rem)); }
+
+.ola-toast {
+  --toast-accent: var(--leaf);
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: .85rem;
+  inline-size: 100%; padding: 1rem .85rem 1.1rem 1rem;
+  border: 1px solid #bbc4a0; border-radius: 1rem;
+  background:
+    radial-gradient(#5d6e4b2e .7px, transparent .7px) 100% 0 / 13px 13px,
+    var(--white);
+  color: var(--ink); font: .95rem/1.45 var(--body);
+  box-shadow: 0 1px 2px #2228151a, 0 24px 48px -20px #000000a6, 0 0 0 1px #2228150a;
+}
+.ola-toast[data-tone="error"] { --toast-accent: #9a7442; border-color: #d2bb97; }
+
+/* The droplet badge: leaf green with a white mark (tan for errors), and a
+   small pop each time the tone changes (keyed in Toast.tsx). */
+.ola-toast-badge {
+  display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; flex: none;
+  border-radius: 3px 999px 999px 999px; background: var(--leaf); color: var(--white);
+  box-shadow: 0 6px 16px -6px #7d8f45b3;
+}
+.ola-toast[data-tone="error"] .ola-toast-badge { background: #c8a476; color: var(--forest); box-shadow: 0 6px 16px -6px #c8a47699; }
+.ola-toast[data-tone="loading"] .ola-toast-badge { background: #e8ecd8; box-shadow: inset 0 0 0 1px #bbc4a0; }
+.ola-toast-badge svg { inline-size: 1.05rem; block-size: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ola-toast-spinner {
+  inline-size: 1.05rem; block-size: 1.05rem; border-radius: 50%;
+  border: 2px solid #5362283d; border-top-color: var(--toast-accent);
+}
+
+.ola-toast-body { padding-block-start: .1rem; }
+.ola-toast-title { margin: 0; color: var(--ink); font: 600 1.08rem/1.2 var(--display); letter-spacing: -.025em; }
+.ola-toast-period { color: var(--toast-accent); }
+.ola-toast-text { margin: .25rem 0 0; color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
+
+.ola-toast-close {
+  display: grid; place-items: center; inline-size: 1.85rem; block-size: 1.85rem; margin: -.2rem -.1rem 0 0; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
+  transition: background-color .18s ease, color .18s ease;
+}
+.ola-toast-close svg { inline-size: .85rem; block-size: .85rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.ola-toast-close:hover { background: #e8ecd8; color: var(--ink); }
+.ola-toast-close:focus-visible { outline: 2px solid var(--toast-accent); outline-offset: 1px; }
+
+/* Time left: a hairline along the bottom that drains, paused while the
+   toasts are hovered (Sonner pauses the timer then too). */
+.ola-toast-timer {
+  position: absolute; inset: auto 0 0; block-size: 2px; background: var(--toast-accent);
+  transform-origin: left; opacity: .85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ola-toast-badge { animation: toast-badge-pop .5s var(--ease-out); }
+  .ola-toast-spinner { animation: toast-spin .8s linear infinite; }
+  .ola-toast-timer { animation: toast-timer var(--toast-duration, 6s) linear forwards; }
+  [data-sonner-toaster]:hover .ola-toast-timer,
+  [data-sonner-toast][data-expanded="true"] .ola-toast-timer { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ola-toast-timer { display: none; }
+}
+@keyframes toast-badge-pop { from { scale: .4; rotate: -25deg; opacity: 0; } }
+@keyframes toast-spin { to { rotate: 1turn; } }
+@keyframes toast-timer { to { transform: scaleX(0); } }
+
+@media (forced-colors: active) {
+  .ola-toast { border-color: CanvasText; }
+  .ola-toast-badge { border: 1px solid CanvasText; }
+}

@@ -70,7 +70,7 @@
   .hero-socials {
     /* Full height and centred with flex (not translate, which the CSS
        entrance animation in motion.css uses); only the buttons take clicks. */
-    position: absolute; z-index: 1; inset-block: 0; inset-inline-end: max(3.25rem, (100% - 76rem) / 2);
+    position: absolute; z-index: 1; inset-block: 0; inset-inline-end: max(var(--shell-gutter), (100% - var(--shell-max)) / 2);
     display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: .7rem;
     pointer-events: none;
   }

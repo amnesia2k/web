@@ -1,10 +1,13 @@
 /* Breakpoints */
 @media (max-width: 62rem) {
-  .shell { width: calc(100% - 4rem); }
+  :root { --shell-gutter: 2rem; }
   .work-head { align-items: start; flex-direction: column; }
+  /* About: the text first, then the GitHub card full width under it. */
+  .about-details { grid-template-columns: minmax(0, 1fr); }
+  .about-details > .gh-card { order: 2; }
 }
 @media (max-width: 46rem) {
-  .shell { width: calc(100% - 2.5rem); }
+  :root { --shell-gutter: 1.25rem; }
   .header-inner { min-height: 4.25rem; gap: .65rem; }
   /* Hero on phones: the portrait covers the top ~3/4 (only lightly cropped,
      not the full-height zoom), the outlined ticker runs across where it
@@ -58,12 +61,10 @@
   .showcase-visual .project-visual { aspect-ratio: 1.6; transform: perspective(1200px) rotateY(8deg); }
   .showcase-copy { gap: .6rem; }
   .showcase-controls { margin-top: 1rem; }
-  .build-grid, .about-details, .testimonial-slide { grid-template-columns: minmax(0, 1fr); }
+  .build-grid, .testimonial-slide { grid-template-columns: minmax(0, 1fr); }
   .testimonial-context { justify-self: start; width: min(100%, 22rem); }
   .testimonial-context .project-visual { aspect-ratio: 1.5; transform: perspective(1200px) rotateY(-6deg); }
   .testimonial-context-plain { display: none; }
-  .about-graphic { width: 100%; min-height: 11rem; aspect-ratio: 2.15; grid-row: 2; }
-  .about-orbit { width: min(30%, 12rem); }
   .contact-card { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
 }
 @media (max-width: 33rem) {

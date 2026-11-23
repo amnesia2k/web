@@ -4,6 +4,7 @@ import { BackToTop } from "@/components/effects/BackToTop";
 import { CustomCursor } from "@/components/effects/CustomCursor";
 import { PageScrollbar } from "@/components/effects/PageScrollbar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { Toaster } from "@/components/ui/Toast";
 import { site } from "@/content/site";
 import { getSiteUrl, isIndexable } from "@/lib/site-url";
 import { SanityLive } from "@/sanity/lib/live";
@@ -87,6 +88,7 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
           {modal}
         </MotionProvider>
         <BackToTop />
+        <Toaster />
         <PageScrollbar />
         <CustomCursor />
         {/* Refreshes cached content within seconds of a publish in the Studio. */}

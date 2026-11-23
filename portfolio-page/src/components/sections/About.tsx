@@ -1,8 +1,11 @@
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Rich } from "@/components/ui/Rich";
 import { AccentPeriod } from "@/components/ui/AccentPeriod";
-import { about } from "@/content/site";
+import { about, socials } from "@/content/site";
 import { ScrollCue } from "@/components/ui/ScrollCue";
+import { GitHubActivity } from "@/components/sections/GitHubActivity";
+
+const github = socials.find((social) => social.icon === "github");
 
 export function About() {
   const lastLine = about.statement.length - 1;
@@ -23,16 +26,9 @@ export function About() {
           ))}
         </RevealGroup>
         <RevealGroup className="about-details" interval={0.12}>
-          <RevealItem className="about-graphic" variant="fade" aria-hidden="true">
-            <div className="about-orbit">
-              <i></i>
-              <i></i>
-              <i></i>
-              <span>
-                o<b>.</b>
-              </span>
-            </div>
-          </RevealItem>
+          {github ? (
+            <GitHubActivity login={new URL(github.href).pathname.split("/")[1]} href={github.href} />
+          ) : null}
           <div className="about-copy">
             {about.paragraphs.map((paragraph) => (
               <RevealItem as="p" key={paragraph}>

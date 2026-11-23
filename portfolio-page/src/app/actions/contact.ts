@@ -21,6 +21,15 @@ function isRateLimited(key: string) {
   return limited;
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function sendContactMessage(
   _previous: ContactState,
   formData: FormData,
@@ -61,28 +70,36 @@ export async function sendContactMessage(
     };
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.SENDLIBERTY_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  if (!apiKey || !to || !from) {
+  // Optional: Sendliberty falls back to the first connected Gmail account.
+  const from = process.env.CONTACT_FROM_EMAIL || undefined;
+  if (!apiKey || !to) {
     return { status: "error", message: "Email delivery is pending setup.", values: raw };
   }
 
   const { name, email, message } = parsed.data;
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch("https://sendliberty.com/api/send", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from,
-        to: [to],
-        reply_to: email,
+        to,
+        replyTo: email,
         subject: `Portfolio message from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        html: `<p><strong>Name:</strong> ${escapeHtml(name)}<br><strong>Email:</strong> ${escapeHtml(email)}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
+        text: `Name: ${name}
+Email: ${email}
+
+${message}`,
       }),
       signal: AbortSignal.timeout(15000),
     });
-    if (!response.ok) throw new Error(`Resend responded with ${response.status}`);
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      throw new Error(`Sendliberty responded with ${response.status} ${detail}`.trim());
+    }
   } catch (error) {
     console.error("Contact form delivery failed", error);
     return {

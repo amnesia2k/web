@@ -11,7 +11,7 @@ bun run lint
 ```
 
 Copy `.env.example` to `.env.local` and fill it in to make the contact form
-send email (Resend). Without it the form answers "Email delivery is pending
+send email (Sendliberty). Without it the form answers "Email delivery is pending
 setup."
 
 ## Structure
@@ -24,7 +24,7 @@ src/
     work/[slug]/page.tsx       full project page (direct visits, shared links)
     @modal/(.)work/[slug]/     same route intercepted as a dialog over home
     @modal/default.tsx         empty slot when no project is open
-    actions/contact.ts         contact Server Action (zod + Resend + honeypot)
+    actions/contact.ts         contact Server Action (zod + Sendliberty + honeypot)
     opengraph-image.tsx, robots.ts, sitemap.ts, icon.png, not-found.tsx
   proxy.ts                     real 404 status for unknown /work/<slug>
   components/
