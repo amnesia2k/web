@@ -20,6 +20,7 @@ export const PROJECT_ROLES = [
   {title: 'Frontend', value: 'Frontend'},
   {title: 'Backend', value: 'Backend'},
   {title: 'Mobile', value: 'Mobile'},
+  {title: 'Tooling', value: 'Tooling'},
 ]
 
 /**

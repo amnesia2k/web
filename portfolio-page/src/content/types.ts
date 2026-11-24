@@ -22,7 +22,7 @@ export type Domain = {
   title: string;
 };
 
-export type ProjectRole = "Fullstack" | "Frontend" | "Backend" | "Mobile";
+export type ProjectRole = "Fullstack" | "Frontend" | "Backend" | "Mobile" | "Tooling";
 
 export type CardColorPreset = "sage" | "peach" | "mint" | "sand";
 

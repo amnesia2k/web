@@ -9,7 +9,7 @@ import type { PROJECTS_QUERY_RESULT } from "../types";
 
 type RawProject = PROJECTS_QUERY_RESULT[number];
 
-const ROLES: ProjectRole[] = ["Fullstack", "Frontend", "Backend", "Mobile"];
+const ROLES: ProjectRole[] = ["Fullstack", "Frontend", "Backend", "Mobile", "Tooling"];
 const PRESETS: CardColorPreset[] = ["sage", "peach", "mint", "sand"];
 
 /** Every published project, in display order. Incomplete projects are left out. */

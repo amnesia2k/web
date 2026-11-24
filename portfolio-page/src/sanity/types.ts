@@ -102,7 +102,7 @@ export type Project = {
   title?: string;
   description?: string;
   mainImage?: ContentImage;
-  role?: "Fullstack" | "Frontend" | "Backend" | "Mobile";
+  role?: "Fullstack" | "Frontend" | "Backend" | "Mobile" | "Tooling";
   domains?: Array<
     {
       _key: string;
@@ -295,7 +295,7 @@ export type PROJECTS_QUERY_RESULT = Array<{
   title: string | null;
   slug: string;
   description: string | null;
-  role: "Backend" | "Frontend" | "Fullstack" | "Mobile" | null;
+  role: "Backend" | "Frontend" | "Fullstack" | "Mobile" | "Tooling" | null;
   domains: Array<{
     title: string | null;
     slug: string | null;

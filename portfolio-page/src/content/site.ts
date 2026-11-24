@@ -42,7 +42,7 @@ export const buildSection = {
 export const about = {
   statement: ["I look for the part", "that can be ~simpler~"],
   paragraphs: [
-    "Before working in software, I worked in administration at Woollen & Synthetic Textile Mfg. Ltd. That experience taught me to pay attention to ==how a task gets done==, where it slows down, and who has to pick it up next.",
+    "Before working in software, I worked in corporate administration. That experience taught me to pay attention to ==how a task gets done==, where it slows down, and who has to pick it up next.",
     "I bring that same ~curiosity~ to engineering. I enjoy moving between an interface, the API behind it, and the deployment that gets it into someone’s hands. I also like tinkering with new tools just to see what I can make with them.",
   ],
 };

@@ -112,6 +112,7 @@
 .project-role-backend { border-color: #cfb397; background: #f5e6d4; color: #67462e; }
 .project-role-frontend { border-color: #a9c4b4; background: #e1ede5; color: #284b3b; }
 .project-role-mobile { border-color: #c9c28a; background: #f1eed2; color: #4d4a22; }
+.project-role-tooling { border-color: #b9b3cf; background: #e9e6f2; color: #3f3863; }
 .project-meta { color: var(--leaf); font: 600 .78rem/1.5 var(--mono); letter-spacing: .045em; text-transform: uppercase; }
 
 .project-visual {
