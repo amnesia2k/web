@@ -28,6 +28,8 @@ export function WorkShowcase({ projects }: { projects: Project[] }) {
   const [direction, setDirection] = useState(1);
   const linkRef = useRef<HTMLAnchorElement>(null);
   const swiped = useRef(false);
+  // A swipe that starts on the tech chips scrolls them; it should not change slides.
+  const panInChips = useRef(false);
 
   const visible = projects.filter((project) =>
     matchesFilter(
@@ -69,7 +71,7 @@ export function WorkShowcase({ projects }: { projects: Project[] }) {
 
   function handlePanEnd(event: PointerEvent, info: PanInfo) {
     // Swipes are for touch; a mouse drag is more likely a text selection.
-    if (event.pointerType === "mouse") return;
+    if (event.pointerType === "mouse" || panInChips.current) return;
     const { x, y } = info.offset;
     if (Math.abs(x) < SWIPE_DISTANCE || Math.abs(x) < Math.abs(y)) return;
     swiped.current = true;
@@ -98,6 +100,10 @@ export function WorkShowcase({ projects }: { projects: Project[] }) {
             animate="shown"
             exit="exit"
             onClick={handleSlideClick}
+            onPointerDown={(event) => {
+              panInChips.current =
+                event.target instanceof Element && event.target.closest(".project-tech") !== null;
+            }}
             onPanEnd={handlePanEnd}
           >
             <m.div className="showcase-visual" variants={slideVisual} custom={direction}>
