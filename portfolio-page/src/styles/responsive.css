@@ -2,6 +2,14 @@
 @media (max-width: 62rem) {
   :root { --shell-gutter: 2rem; }
   .work-head { align-items: start; flex-direction: column; }
+  .work-head > * { min-width: 0; max-width: 100%; }
+  /* Filters stay on one row and scroll sideways instead of wrapping out of the pill. */
+  .filter-bar {
+    flex-wrap: nowrap; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-bar button { flex-shrink: 0; white-space: nowrap; }
   /* About: the text first, then the GitHub card full width under it. */
   .about-details { grid-template-columns: minmax(0, 1fr); }
   .about-details > .gh-card { order: 2; }
