@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { BackToTop } from "@/components/effects/BackToTop";
 import { CustomCursor } from "@/components/effects/CustomCursor";
 import { PageScrollbar } from "@/components/effects/PageScrollbar";
+import { SupportWidget } from "@/components/effects/SupportWidget";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { Toaster } from "@/components/ui/Toast";
 import { site } from "@/content/site";
@@ -91,6 +92,7 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
         <Toaster />
         <PageScrollbar />
         <CustomCursor />
+        <SupportWidget />
         {/* Refreshes cached content within seconds of a publish in the Studio. */}
         <SanityLive />
       </body>

@@ -121,6 +121,8 @@
   opacity: 0; visibility: hidden; translate: 0 .75rem;
   transition: opacity .24s ease, translate .32s var(--ease-out), visibility .32s, background-color .18s ease, color .18s ease;
 }
+/* The support widget's floating button (SupportWidget) takes the corner, so sit above it. */
+body:has(#myhappr-floating-btn:not(.myhappr-inline)) .back-to-top { bottom: calc(var(--offset) + 3.75rem); }
 .back-to-top[data-visible="true"] { opacity: 1; visibility: visible; translate: 0 0; }
 .back-to-top svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: translate .2s var(--ease-out); }
 .back-to-top:hover { background: var(--lime); color: var(--ink); }
