@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, type FormEvent } from "react";
 import { sendContactMessage } from "@/app/actions/contact";
 import { notify } from "@/components/ui/Toast";
+import { track } from "@/lib/analytics";
 import {
   contactLimits,
   initialContactState,
@@ -29,6 +30,8 @@ export function ContactForm() {
   // (Toasts are announced to screen readers by Sonner's live region.)
   useEffect(() => {
     if (state.status === "idle") return;
+    // Only the outcome is sent, never what was written.
+    track("contact_submitted", { status: state.status === "success" ? "success" : "error" });
     if (state.status === "success") {
       const firstName = sender.current.name.trim().split(/\s+/)[0];
       notify({

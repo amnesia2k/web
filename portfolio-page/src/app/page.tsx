@@ -1,3 +1,4 @@
+import { SectionTracker } from "@/components/effects/SectionTracker";
 import { IntroDoors } from "@/components/intro/IntroDoors";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { About } from "@/components/sections/About";
@@ -38,6 +39,7 @@ export default async function HomePage() {
           <Contact />
         </main>
       </WorkFilterProvider>
+      <SectionTracker />
     </>
   );
 }

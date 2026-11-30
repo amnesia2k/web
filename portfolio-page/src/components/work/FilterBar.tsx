@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Domain, Project } from "@/content/types";
+import { track } from "@/lib/analytics";
 import { useHydrated } from "@/lib/use-hydrated";
 import { ALL_WORK, matchesFilter, useWorkFilter } from "./WorkFilterContext";
 
@@ -34,6 +35,7 @@ export function FilterBar({ projects, domains }: { projects: Project[]; domains:
                 matchesFilter(project.domains.map((domain) => domain.slug), option.slug),
               ).length;
               setStatus(`Showing ${count} ${count === 1 ? "project" : "projects"}.`);
+              track("work_filter_changed", { filter: option.slug, project_count: count });
             }}
           >
             {option.title}
